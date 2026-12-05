@@ -143,6 +143,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <label>Email<input id="lemail" type="email" autocomplete="username" required></label>
       <label>Password<input id="lpass" type="password" autocomplete="current-password" required></label>
       <button class="primary" type="submit" id="lbtn">Log in</button>
+      <button type="button" id="forgot">Forgot password?</button>
       <p class="err" id="lerr" hidden></p>
     </form>
     <p class="small">Only the owner and staff added in Firebase can log in. Customers can't see this page's data or change rates.</p>
@@ -253,6 +254,13 @@ const unitShort = u => ({kg:"kg", pc:"pc", bunch:"bunch", dozen:"dz"}[u] || u);
 /* ---------- login & tabs ---------- */
 $("localBanner").hidden = ShopDB.online;
 let started = false;
+$("forgot").addEventListener("click", async () => {
+  const email = $("lemail").value.trim();
+  if (!email) { $("lerr").textContent = "Type your email above first, then tap Forgot password."; $("lerr").hidden = false; return; }
+  try { await ShopDB.resetPassword(email); $("lerr").textContent = `Reset link sent to ${email}. Check your inbox and spam folder.`; }
+  catch (e) { $("lerr").textContent = "Couldn't send the reset email. Check the email address."; }
+  $("lerr").hidden = false;
+});
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault(); $("lerr").hidden = true; $("lbtn").disabled = true;
   try { await ShopDB.signIn($("lemail").value.trim(), $("lpass").value); unlockSound(); }

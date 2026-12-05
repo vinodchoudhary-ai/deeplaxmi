@@ -83,6 +83,7 @@
     async deleteOrder(id) { const f = await firebase(); await f.s.deleteDoc(f.s.doc(f.db, "orders", id)); },
     async signIn(email, pass) { const f = await firebase(); await f.au.signInWithEmailAndPassword(f.auth, email, pass); },
     async signOut() { const f = await firebase(); await f.au.signOut(f.auth); },
+    async resetPassword(email) { const f = await firebase(); await f.au.sendPasswordResetEmail(f.auth, email); },
     onAuth(cb) { firebase().then(f => f.au.onAuthStateChanged(f.auth, u => cb(u ? { email: u.email } : null))).catch(() => cb(null)); }
   };
 
@@ -101,7 +102,7 @@
     watchOrders(cb) { listeners.add(cb); cb(ls.get("dl-local-orders", [])); return () => listeners.delete(cb); },
     async updateOrder(id, patch) { const o = ls.get("dl-local-orders", []); const x = o.find(v => v.id === id); if (x) Object.assign(x, patch); ls.set("dl-local-orders", o); emit(); },
     async deleteOrder(id) { ls.set("dl-local-orders", ls.get("dl-local-orders", []).filter(v => v.id !== id)); emit(); },
-    async signIn() {}, async signOut() {},
+    async signIn() {}, async signOut() {}, async resetPassword() {},
     onAuth(cb) { cb({ email: "this phone" }); }
   };
 
