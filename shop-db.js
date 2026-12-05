@@ -14,7 +14,7 @@
     ["ginger","Sabzi","Ginger","Adrak","kg",120,"🫚","#e9c46a",10112136],
     ["garlic","Sabzi","Garlic","Lehsun","kg",200,"🧄","#f1f1e6",12955789],
     ["cauliflower","Sabzi","Cauliflower","Phool gobi","pc",40,"🥦","#a6f04a",7572005],
-    ["cabbage","Sabzi","Cabbage","Patta gobi","pc",30,"🥬","#7bd389",15742241],
+    ["cabbage","Sabzi","Cabbage","Patta gobi","pc",30,"🥬","#7bd389",41283383],
     ["brinjal","Sabzi","Brinjal","Vangi / Baingan","kg",50,"🍆","#9d4edd",16732700],
     ["lady-finger","Sabzi","Lady finger","Bhindi","kg",60,"🫛","#6fcf5b",34168070],
     ["capsicum","Sabzi","Capsicum","Shimla mirch","kg",70,"🫑","#52b788",2893635],
